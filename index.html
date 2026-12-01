@@ -232,6 +232,16 @@ body{padding-top:var(--promo-h)}
 .plan-card:not(.pop) .plan-cta-btn .btn{background:transparent;color:var(--ink);border-color:var(--ink)}
 .plan-card:not(.pop) .plan-cta-btn .btn:hover{background:var(--ink);color:var(--paper)}
 .plan-lock{margin:12px 0 0;text-align:center;font-size:.84rem;color:var(--mut)}
+.domain-options{margin-top:24px;padding:clamp(20px,3vw,30px);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--card)}
+.domain-options h3{font-size:1.4rem;margin-bottom:8px}
+.domain-options>p{font-size:.95rem;color:var(--mut);margin:0 0 18px}
+.domain-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.domain-choice+.domain-choice{border-left:1px solid var(--line);padding-left:24px}
+.domain-choice h4{font-size:1rem;margin:0 0 6px}
+.domain-choice p{font-size:.93rem;color:var(--mut);margin:0 0 12px}
+.domain-choice .btn{margin-top:2px}
+.domain-price{color:var(--accent-dk);font-weight:800}
+@media (max-width:640px){.domain-grid{grid-template-columns:1fr;gap:18px}.domain-choice+.domain-choice{border-left:0;border-top:1px solid var(--line);padding:18px 0 0}.domain-choice .btn{width:100%}}
 .plans-note{margin-top:28px;text-align:center;color:var(--mut);font-size:.93rem}
 @media (max-width:900px){.plans-grid{grid-template-columns:1fr;max-width:520px;margin:0 auto}}
 
@@ -564,6 +574,22 @@ body{padding-top:var(--promo-h)}
         <p class="plan-lock">1-year price lock · Cancel anytime</p>
       </article>
     </div>
+    <aside class="domain-options" aria-labelledby="domain-h">
+      <h3 id="domain-h">Your domain, your choice.</h3>
+      <p>Available with any WebCare website plan.</p>
+      <div class="domain-grid">
+        <div class="domain-choice">
+          <h4>Bring your own domain</h4>
+          <p><strong class="domain-price">Free to connect.</strong> Already own a domain or prefer to buy one yourself? We'll connect it to your website.</p>
+        </div>
+        <div class="domain-choice">
+          <h4>Let WebCare register it</h4>
+          <p><strong class="domain-price">$10/year.</strong> We'll handle registration, connection, and annual renewal for eligible standard domains. Billed separately from your monthly plan.</p>
+          <p><a class="tl" href="#contact" data-path="website">Confirm your domain with us</a> before checkout. Premium or higher-cost domains are quoted separately.</p>
+          <a class="btn btn-o" href="https://buy.stripe.com/6oUdR93zl5QeaHCfSTe7m07" target="_blank" rel="noopener">Register domain — $10/year</a>
+        </div>
+      </div>
+    </aside>
     <p class="plans-note">Secure checkout by Stripe. Questions first? Call <a class="tl" href="tel:+19795956330">(979) 595-6330</a>.</p>
   </div>
 </section>

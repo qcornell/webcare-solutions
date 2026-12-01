@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="promo-over">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -352,7 +352,7 @@ body{padding-top:var(--promo-h)}
 
 </head>
 <body>
-<a class="promo-bar" href="#plans"><span class="pb-long">October special: <b>website design free on every plan</b> (a $200 value). Ends October 31.</span><span class="pb-short"><b>Free website design</b> through Oct 31</span> <span class="pb-go">See plans &rarr;</span></a>
+<a class="promo-bar" href="#plans"><span class="pb-long">We’re waiving the <b>$200 design fee</b> on every website plan through January 1, 2027.</span><span class="pb-short"><b>Save $200 on design</b> · Ends Jan 1</span> <span class="pb-go">See plans &rarr;</span></a>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" id="nav">
@@ -512,12 +512,12 @@ body{padding-top:var(--promo-h)}
     <div class="sec-head">
       <div>
         <p class="kicker">Plans &amp; pricing</p>
-        <h2 class="h2" id="plans-h">Pick a plan. We design your site free.</h2>
+        <h2 class="h2" id="plans-h">Pick your website plan.</h2>
       </div>
       <p class="lede">Every plan includes a website built for you and a real person who answers. No templates, no contracts.</p>
     </div>
     <div class="deal-bar">
-      <span class="lbl"><b>October special:</b> the $200 design fee is waived on every plan. Ends in</span>
+      <span class="lbl"><b>Save $200</b> on any website plan. We’ll waive the design fee through January 1, 2027.</span>
       <span class="deal-clock" id="dealClock"><b><span id="dcD">&ndash;</span><small>d</small></b><b><span id="dcH">&ndash;</span><small>h</small></b><b><span id="dcM">&ndash;</span><small>m</small></b><b><span id="dcS">&ndash;</span><small>s</small></b></span>
     </div>
     <div class="plans-grid">
@@ -770,15 +770,15 @@ body{padding-top:var(--promo-h)}
 </div>
 
 <script>
-/* October-special countdown — real deadline (Oct 31, 11:59:59pm Central). When it passes,
-   promo UI hides itself and standard $200 design pricing shows. */
+/* Regular design pricing resumes at midnight Central on January 2. */
 (function(){
-  var END=new Date('2026-11-01T04:59:59Z');
+  var END=new Date('2027-01-02T00:00:00-06:00');
   var d=document.getElementById('dcD'),h=document.getElementById('dcH'),m=document.getElementById('dcM'),s=document.getElementById('dcS');
   function pad(n){return (n<10?'0':'')+n;}
   function tick(){
     var ms=END-new Date();
-    if(ms<=0){document.documentElement.classList.add('promo-over');return;}
+    document.documentElement.classList.toggle('promo-over',ms<=0);
+    if(ms<=0){return;}
     var t=Math.floor(ms/1000);
     if(d){d.textContent=Math.floor(t/86400);h.textContent=pad(Math.floor((t%86400)/3600));m.textContent=pad(Math.floor((t%3600)/60));s.textContent=pad(t%60);}
     setTimeout(tick,1000);
